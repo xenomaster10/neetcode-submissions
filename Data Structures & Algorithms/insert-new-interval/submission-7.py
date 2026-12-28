@@ -1,0 +1,12 @@
+class Solution:
+    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:
+        sol = []
+        for i in range(len(intervals)):
+            if intervals[i][1] < newInterval[0]:
+                sol.append(intervals[i])
+                continue
+            if intervals[i][0] > newInterval[1]:
+                sol.append(newInterval + intervals[i:])
+                break
+            newInterval = [min(interval[i][0],newInterval[0]),max(interval[i][1],newInterval[1])]
+        return sol
