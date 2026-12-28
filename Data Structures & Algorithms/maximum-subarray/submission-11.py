@@ -1,0 +1,12 @@
+class Solution:
+    def maxSubArray(self, nums: List[int]) -> int:
+        result = nums[0]
+        curr = 0
+        if len(nums) == 1: return nums[0]
+        for num in nums:
+            if curr < 0:
+                curr = num
+            else:
+                curr += num
+            result = max(result,curr)
+        return result
